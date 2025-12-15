@@ -1,0 +1,31 @@
+<div class="uk-container" uk-height-viewport>
+  <h1 class="uk-text-center uk-margin">Inscription</h1>
+  <div class="uk-container uk-flex uk-flex-center">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="uk-width-1-2@m uk-margin">
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="email" formControlName="email"
+                                                           placeholder="Email"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="text" formControlName="pseudo"
+                                                           placeholder="Pseudo"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="text" formControlName="cityCode"
+                                                           placeholder="Code postal"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="text" formControlName="city"
+                                                           placeholder="Ville"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="text" formControlName="phone"
+                                                           placeholder="Téléphone"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="password" formControlName="password"
+                                                           placeholder="Mot de passe"></div>
+      <div class="uk-margin uk-flex uk-flex-center"><input class="uk-input" type="password"
+                                                           formControlName="passwordConfirm"
+                                                           placeholder="Confirmer le mot de passe"></div>
+      <!-- message validateur -->
+      <div class="uk-flex uk-flex-center uk-margin-small">
+        @if (registerForm.hasError('mismatch') && registerForm.get('passwordConfirm')?.touched) {
+          <span class="uk-text-danger">Les mots de passe ne correspondent pas </span>
+        }
+      </div>
+      <div class="uk-margin uk-flex uk-flex-center">
+        <button class="uk-button uk-button-primary" type="submit" [disabled]="registerForm.invalid">S'inscrire</button>
+      </div>
+    </form>
+  </div>
+</div>

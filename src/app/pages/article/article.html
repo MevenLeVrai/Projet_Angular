@@ -1,0 +1,19 @@
+<div class="uk-container" uk-height-viewport>
+  <ul class="uk-list uk-list-divider uk-list-large">
+    @for (article of articles; track article.id) {
+      <li class="uk-article">
+        <article class="uk-article">
+          <h2 class="uk-article-title">
+            <a href="/detail/{{article.id}}" class="uk-link-reset">{{ article.title }}</a>
+          </h2>
+          <img class="uk-align-left uk-margin-remove-adjacent" [src]="article.imgPath" width="200"
+               alt="{{ article.title }}">
+          <p class="uk-article-meta">Par {{ article.author }}</p>
+          <p>{{ article.desc }}</p>
+        </article>
+      </li>
+    } @empty {
+      <li>Aucun article à afficher.</li>
+    }
+  </ul>
+</div>

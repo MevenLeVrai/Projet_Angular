@@ -1,0 +1,21 @@
+<div class="uk-container" uk-height-viewport>
+  <h2 class="uk-text-center">Connexion</h2>
+  <div class="uk-container uk-flex uk-flex-center">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="uk-width-1-2@m">
+      <div class="uk-margin uk-flex uk-flex-center">
+        <input class="uk-input" type="email" formControlName="email" placeholder="Email">
+      </div>
+      <div class="uk-margin uk-flex uk-flex-center">
+        <input class="uk-input" type="password" formControlName="password" placeholder="Mot de passe">
+      </div>
+      <div class="uk-flex uk-flex-center uk-margin">
+        <button type="submit" class="uk-button uk-button-primary" [disabled]="loginForm.invalid">Se connecter</button>
+      </div>
+      <div class="uk-flex uk-flex-center uk-margin">
+        @if (apiMessage) {
+          <span class="uk-text-danger">{{ apiMessage }}</span>
+        }
+      </div>
+    </form>
+  </div>
+</div>

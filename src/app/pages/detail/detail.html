@@ -1,0 +1,26 @@
+<div class="uk-container" uk-height-viewport>
+  <div class="uk-card uk-card-default uk-grid-collapse uk-child-width-1-2@s uk-margin" uk-grid>
+    <div class="uk-card-media-left uk-cover-container">
+      <img src={{Article.imgPath}} width="1800" height="1200" alt="">
+    </div>
+    <div class="uk-card-body">
+      @if (Article) {
+        <h3 class="uk-card-title">{{ Article.title }}</h3>
+        <ul class="uk-list uk-list-divider">
+          <li><strong>ID:</strong> {{ Article.id }}</li>
+          @if (Article.author) {
+            <li><strong>Auteur:</strong> {{ Article.author }}</li>
+          }
+          @if (Article.desc) {
+            <li><strong>Description:</strong> {{ Article.desc }}</li>
+          }
+        </ul>
+        <a class="uk-button uk-button-primary" [routerLink]="['/detail', Article.id, 'edit']"> Modifier l'article</a>
+        <a class="uk-button uk-button-primary" (click)="deleteArticle()">Supprimer l'article</a>
+        <a class="uk-button uk-button-primary" href="/article">Retour à la liste</a>
+      } @else {
+        <div class="uk-text-center uk-text-muted">Aucun article trouvé</div>
+      }
+    </div>
+  </div>
+</div>

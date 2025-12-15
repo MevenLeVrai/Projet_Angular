@@ -1,0 +1,25 @@
+<h2 class="uk-text-center">Modifier l'article</h2>
+
+<div class="uk-container uk-flex uk-flex-center">
+  <form [formGroup]="articleForm" (ngSubmit)="onSubmit()" class="uk-width-1-2@m uk-margin">
+
+    <div class="uk-margin">
+      <input class="uk-input" type="text" formControlName="title" placeholder="Titre">
+    </div>
+
+    <div class="uk-margin">
+      <textarea class="uk-textarea" rows="5" formControlName="content" placeholder="Description"></textarea>
+    </div>
+
+    <div class="uk-margin">
+      <input class="uk-input" type="number" formControlName="price" placeholder="Prix">
+    </div>
+
+    <div class="uk-margin uk-text-center">
+      <button class="uk-button uk-button-primary" type="submit" [disabled]="articleForm.invalid">
+        Enregistrer
+      </button>
+    </div>
+
+  </form>
+</div>
